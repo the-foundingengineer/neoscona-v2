@@ -2,35 +2,27 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 from jinja2 import Environment, FileSystemLoader
 import os
-import shutil
-
-# Database credentials
-DB_USER = 'postgres'
-DB_PASS = 'IGOSDP2022'
-DB_HOST = 'localhost'
-DB_PORT = '5432'
-DB_NAME = 'neoscona_db'
 
 def export_site():
     print("Starting static export for GitHub Pages...")
+
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        print("Export stopped: DATABASE_URL is required.")
+        return 1
     
     # 1. Connect to local database
     try:
-        conn = psycopg2.connect(
-            user=DB_USER,
-            password=DB_PASS,
-            host=DB_HOST,
-            port=DB_PORT,
-            dbname=DB_NAME
-        )
+        conn = psycopg2.connect(database_url)
         cur = conn.cursor(cursor_factory=RealDictCursor)
         cur.execute('SELECT * FROM posts ORDER BY created_at DESC')
         posts = cur.fetchall()
         cur.close()
         conn.close()
-    except Exception as e:
-        print(f"Error connecting to database: {e}")
-        return
+    except Exception:
+        # Never echo driver errors: they may include connection credentials.
+        print("Export stopped: database connection or query failed.")
+        return 1
 
     # 2. Setup Jinja2 Environment
     env = Environment(loader=FileSystemLoader('templates'))
@@ -58,6 +50,7 @@ def export_site():
     print("\nExport Complete!")
     print("Files ready for GitHub Pages: index.html, blog.html, CNAME, static/")
     print("Note: Ensure your GitHub repository includes the 'static/' folder.")
+    return 0
 
 if __name__ == '__main__':
-    export_site()
+    raise SystemExit(export_site())

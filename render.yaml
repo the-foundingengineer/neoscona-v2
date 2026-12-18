@@ -19,5 +19,5 @@ services:
         value: "3.12.4"
       - key: DATABASE_URL        # Supabase Postgres connection string (set in dashboard, kept secret)
         sync: false
-      - key: ADMIN_TOKEN         # gates /admin?token=... (set a long random value)
+      - key: ADMIN_TOKEN         # required for /admin Authorization: Bearer access; use a long random value
         sync: false
