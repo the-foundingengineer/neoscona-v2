@@ -1,50 +1,28 @@
-from flask import Flask, render_template, request, redirect, url_for, abort
+from flask import Flask, render_template, request, redirect, url_for, abort, current_app
 import hmac
 import psycopg2
 from psycopg2.extras import RealDictCursor
 import os
 
 app = Flask(__name__)
+app.config["PUBLIC_INDEXING_ENABLED"] = os.environ.get("PUBLIC_INDEXING_ENABLED", "").lower() == "true"
 
-PUBLIC_PAGES = {
-    "company": {
-        "eyebrow": "Company", "title": "Software for the people behind essential operations.",
-        "intro": "NEOSCONA is building focused enterprise software and automation capabilities. Maritime is the first product area being developed and validated.",
-        "status": "Company overview",
-        "sections": [("Build for real work", "Products should fit the decisions, records and constraints people already carry in their work."),
-                     ("Earn trust through evidence", "Capabilities and product status should be clear, reviewable and tied to what is actually available.")],
-    },
-    "maritime": {
-        "eyebrow": "NEOSCONA Maritime", "title": "Maintenance work with its context in view.",
-        "intro": "NEOSCONA PMS is a local-first maritime maintenance workbench in pilot development, bringing equipment, planned work, spares, procurement and operational records into a connected workflow.",
-        "status": "Pilot development · not production approved",
-        "sections": [("Equipment and maintenance", "Organize vessel equipment, plans, counter readings, defects and job history with traceable changes."),
-                     ("Inventory and procurement", "Connect spares demand, reservations, purchase evidence and receipt inspection to maintenance work."),
-                     ("Operational records", "Keep logbook, assurance and project evidence connected to their source records. Vessel-specific procedures and acceptance remain under validation.")],
-    },
-    "automation": {
-        "eyebrow": "NEOSCONA Automation", "title": "Automation designed around human accountability.",
-        "intro": "Voice, Reva, Reach and Flow are portfolio concepts. Their implementations, availability and support status are under review.",
-        "status": "Concepts under review",
-        "sections": [("Voice", "Voice interaction and telephone automation concept."),
-                     ("Reva", "Real-estate lead qualification concept."),
-                     ("Reach and Flow", "Customer communications and workflow automation concepts.")],
-    },
-    "platform": {
-        "eyebrow": "Platform principles", "title": "Connect information while keeping ownership clear.",
-        "intro": "NEOSCONA products are being shaped around explicit data boundaries, traceable records and human approval for consequential actions.",
-        "status": "Design principles",
-        "sections": [("Clear ownership", "Each product capability should have a defined owner for its records, decisions and support."),
-                     ("Useful offline behavior", "The maritime pilot is local-first; ordinary onboard maintenance must not depend on internet access."),
-                     ("Human approval", "Automation may help prepare work, but must not bypass authorized review or commit consequential maritime decisions.")],
-    },
-    "contact": {
-        "eyebrow": "Contact", "title": "Start a conversation about your operation.",
-        "intro": "We welcome conversations with prospective users and partners while the product portfolio is being validated.",
-        "status": "Product enquiries",
-        "sections": [("Email", "Use the link below to contact the NEOSCONA team. Please do not send sensitive vessel, crew or operational records by email.")],
-    },
-}
+from site_catalogue import ARTICLES, PAGE_BY_ID, PAGE_BY_PATH, PAGES, PRODUCTS
+PUBLIC_PAGES = {page["id"]: page for page in PAGES if page["id"] not in {"home", "blog"}}
+
+
+def page_context(page):
+    configured_url = current_app.config.get("SITE_URL") or os.environ.get("SITE_URL", "")
+    base = configured_url.rstrip("/") if configured_url.startswith("https://") else ""
+    topic = request.args.get("topic", "")
+    subjects = {"maritime": "Maritime suite enquiry", "pms": "Maritime PMS pilot enquiry", "automation": "Automation enquiry",
+                "technical": "Technical enquiry", "general": "NEOSCONA product enquiry"}
+    selected_topic = topic if topic in subjects else "general"
+    return {"route": page, "canonical_url": base + page["path"] if base else None,
+            "site_url": base, "nav_pages": [item for item in PAGES if item.get("nav")],
+            "products": PRODUCTS, "pms": next(item for item in PRODUCTS if item["id"] == "pms"),
+            "contact_topic": selected_topic, "contact_subject": subjects[selected_topic],
+            "indexable": current_app.config.get("PUBLIC_INDEXING_ENABLED", False)}
 
 # ─── Database config ──────────────────────────────────────────────────────────
 # On Railway, set DATABASE_URL (Postgres plugin provides it automatically).
@@ -72,14 +50,18 @@ def get_db_connection():
 
 
 def fetch_posts():
-    """Return blog posts, or an empty list if the DB is unreachable."""
+    """Return only approved, scheduled editorial posts or an empty list."""
     try:
         conn = get_db_connection()
-        cur = conn.cursor(cursor_factory=RealDictCursor)
-        cur.execute("SELECT * FROM posts ORDER BY created_at DESC")
-        posts = cur.fetchall()
-        cur.close()
-        conn.close()
+        try:
+            cur = conn.cursor(cursor_factory=RealDictCursor)
+            try:
+                cur.execute("SELECT * FROM posts WHERE publication_status = %s AND published_at <= now() ORDER BY published_at DESC", ("published",))
+                posts = cur.fetchall()
+            finally:
+                cur.close()
+        finally:
+            conn.close()
         return posts
     except Exception:
         # Driver exceptions can contain a full connection URL and its password.
@@ -89,15 +71,23 @@ def fetch_posts():
 
 @app.route("/")
 def index():
-    return render_template("neoscona.html")
+    page = PAGE_BY_ID["home"]
+    return render_template("neoscona.html", **page_context(page))
 
 
-@app.route("/<page>")
-def public_page(page):
-    content = PUBLIC_PAGES.get(page)
+@app.route("/index.html")
+def legacy_index():
+    return redirect(url_for("index"), code=301)
+
+
+@app.route("/<path:page_path>")
+def public_page(page_path):
+    content = PAGE_BY_PATH.get("/" + page_path)
     if content is None:
         abort(404)
-    return render_template("page.html", page=content)
+    if content["id"] == "blog":
+        return redirect(url_for("blog"))
+    return render_template("page.html", page=content, **page_context(content))
 
 
 @app.route("/healthz")
@@ -105,9 +95,23 @@ def healthz():
     return {"status": "ok"}, 200
 
 
+@app.errorhandler(404)
+def not_found(_error):
+    page = {"id": "not-found", "path": "", "title": "Page not found | NEOSCONA",
+            "description": "The requested NEOSCONA page could not be found."}
+    return render_template("404.html", **page_context(page)), 404
+
+
 @app.route("/blog")
 def blog():
-    return render_template("blog.html", posts=fetch_posts())
+    page = PAGE_BY_ID["blog"]
+    return render_template("blog.html", posts=fetch_posts(), articles=ARTICLES,
+                           **page_context(page))
+
+
+@app.route("/blog.html")
+def legacy_blog():
+    return redirect(url_for("blog"), code=301)
 
 
 @app.route("/admin", methods=("GET", "POST"))
@@ -128,7 +132,7 @@ def admin():
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute(
-            "INSERT INTO posts (title, category, content, image_url) VALUES (%s, %s, %s, %s)",
+            "INSERT INTO posts (title, category, content, image_url, publication_status) VALUES (%s, %s, %s, %s, 'draft')",
             (title, category, content, image_url),
         )
         conn.commit()

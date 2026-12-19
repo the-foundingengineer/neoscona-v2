@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <title>Neoscona Admin - Post</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { background-color: #1f1e1b; color: #888681; font-family: 'Inter', sans-serif; margin: 0; padding: 2rem; }
     .admin-container { max-width: 600px; margin: 4rem auto; background: #26241f; padding: 3rem; border: 1px solid #2e2c27; border-radius: 12px; }
@@ -22,25 +21,26 @@
 <body>
   <div class="admin-container">
     <a href="/blog" class="nav-back">← Back to Blog</a>
-    <h1>Create a New Post</h1>
+    <h1>Create a Draft</h1>
+    <p>New writing is saved as a draft. It does not appear in Insights until a reviewer approves it and gives it a publication date.</p>
     <form method="POST">
       <div class="form-group">
         <label>Title</label>
-        <input type="text" name="title" required placeholder="Bringing Verifiable Compute to Onchain Prop Trading" />
+        <input type="text" name="title" required placeholder="A reviewed workflow note" />
       </div>
       <div class="form-group">
         <label>Category / Tag</label>
-        <input type="text" name="category" required placeholder="Architecture, Case Study, etc." />
+        <input type="text" name="category" required placeholder="Product note" />
       </div>
       <div class="form-group">
-        <label>Featured Image Path</label>
-        <input type="text" name="image_url" value="/images/wir-3-purple.svg" required />
+        <label>Image reference (optional)</label>
+        <input type="text" name="image_url" />
       </div>
       <div class="form-group">
         <label>Post Body (Text)</label>
         <textarea name="content" rows="6" required placeholder="Write your post content here..."></textarea>
       </div>
-      <button type="submit" class="btn-submit">Publish Post to Database</button>
+      <button type="submit" class="btn-submit">Save draft</button>
     </form>
   </div>
 </body>

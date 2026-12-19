@@ -5,7 +5,7 @@ def test_corporate_pages_render_truthful_distinct_content():
     client = app.test_client()
     assert client.get("/").status_code == 200
     for slug, content in PUBLIC_PAGES.items():
-        response = client.get(f"/{slug}")
+        response = client.get(content["path"])
         assert response.status_code == 200
         assert content["title"].encode() in response.data
         assert content["status"].encode() in response.data

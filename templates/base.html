@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  {% if not indexable %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <meta name="description" content="{{ route.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ route.title }}">
+  <meta property="og:description" content="{{ route.description }}">
+  {% if site_url %}<meta property="og:image" content="{{ site_url }}/static/site/og-neoscona.png"><meta property="og:image:alt" content="NEOSCONA, enterprise technology for essential operations">{% endif %}
+  <meta property="og:url" content="{{ canonical_url or route.path }}">
+  {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+  <link rel="icon" href="/static/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/site/site.css?v=8">
+  <title>{{ route.title }}</title>
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ 'home' if route.path == '/' else 'inside' }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="NEOSCONA home"><img src="/static/site/brand/neoscona.svg" width="164" height="30" alt="NEOSCONA"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <details class="family-menu">
+          <summary>Explore<i aria-hidden="true"></i></summary>
+          <div class="family-links">
+            <a href="/maritime">Maritime <span aria-hidden="true">→</span></a>
+            <a href="/automation">Automation <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+        {% for item in nav_pages if item.id not in ["contact", "maritime", "automation"] %}
+        <a href="{{ item.path }}"{% if item.path == route.path %} aria-current="page"{% endif %}>{{ item.nav_label }}</a>
+        {% endfor %}
+      </nav>
+      <a class="button header-contact" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <span class="mobile-nav-label">Explore</span>
+          <a href="/maritime">Maritime</a>
+          <a href="/automation">Automation</a>
+          {% for item in nav_pages if item.id not in ["contact", "maritime", "automation"] %}<a href="{{ item.path }}"{% if item.path == route.path or (item.id == "maritime" and route.id == "pms") %} aria-current="page"{% endif %}>{{ item.nav_label }}</a>{% endfor %}
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div><a class="brand footer-brand" href="/" aria-label="NEOSCONA home"><img src="/static/site/brand/neoscona.svg" width="164" height="30" alt="NEOSCONA"></a><p>Intelligence for operations.</p></div>
+      <div class="footer-links" aria-label="Footer navigation">
+        {% for item in nav_pages %}<a href="{{ item.path }}">{{ item.nav_label }}</a>{% endfor %}
+        <a href="mailto:hello@neoscona.xyz?subject=Privacy%20enquiry">Privacy enquiries</a>
+        <a href="mailto:hello@neoscona.xyz?subject=Terms%20enquiry">Terms enquiries</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>© NEOSCONA</span><span>Maritime software and automation</span></div>
+  </footer>
+  <script src="/static/site/site.js?v=8" defer></script>
+</body>
+</html>
