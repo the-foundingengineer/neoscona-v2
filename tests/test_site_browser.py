@@ -71,6 +71,7 @@ def test_responsive_widths_navigation_contact_and_legacy_fragments(site_url):
         page.locator("#maritime").scroll_into_view_if_needed()
         assert page.locator(".site-header").evaluate("el => getComputedStyle(el).position") == "sticky"
         assert page.locator(".site-header").evaluate("el => getComputedStyle(el).backdropFilter") != "none"
+        page.wait_for_function("document.querySelector('.site-header').classList.contains('is-scrolled')")
         assert "is-scrolled" in page.locator(".site-header").get_attribute("class")
         assert page.locator(".site-header").bounding_box()["y"] == 0
         page.locator("summary", has_text="Reserve the spare").click()
