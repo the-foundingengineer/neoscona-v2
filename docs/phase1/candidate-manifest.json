@@ -1,12 +1,14 @@
 {
   "manifest_version": 2,
   "project": "NEOSCONA corporate website",
-  "git_head": "d8e88ed7375df791fcd62d9789764520a89909a4",
-  "working_tree_dirty": false,
-  "working_tree_status_line_count": 0,
-  "working_tree_status": [],
+  "git_head": "68a5e28ca444e741ef72464b4317563995be9240",
+  "working_tree_dirty": true,
+  "working_tree_status_line_count": 1,
+  "working_tree_status": [
+    "M docs/phase1/candidate-manifest.json"
+  ],
   "fingerprint_algorithm": "SHA-256 over sorted UTF-8 relative path, NUL, file SHA-256 hex, NUL records",
-  "candidate_fingerprint_sha256": "6433af9e3a6bea8e63e26ab3be5b938a0e4970147884018f6b958d11d1a716c9",
+  "candidate_fingerprint_sha256": "e9286640341aed8c85b9979dfd2302d45dc298c2f278f370de2c03d667ed86b1",
   "scope_note": "Local runtime source, schema SQL, original starter/template CSV, reviewed runtime art, dependency files, commands and test source. Excludes live data, keys, logs, generated review evidence, Git internals and the manifest itself.",
   "files": [
     {
@@ -286,8 +288,8 @@
     },
     {
       "path": "tests/test_site_browser.py",
-      "size_bytes": 8447,
-      "sha256": "58016f1c3b876af859d9ec0361add02636ab6a2a3d728bbc913436d6727a9089"
+      "size_bytes": 8555,
+      "sha256": "ed0517ad34b96bb8f4426c05aa2494ac7e5867fdb50639b657831bb5a73a52d7"
     }
   ]
 }
