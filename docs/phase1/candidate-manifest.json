@@ -1,0 +1,310 @@
+{
+  "manifest_version": 2,
+  "project": "NEOSCONA corporate website",
+  "git_head": "e1d6d705f5684fa5370e59388e3085e84555cf96",
+  "working_tree_dirty": true,
+  "working_tree_status_line_count": 16,
+  "working_tree_status": [
+    "M README.md",
+    " M app.py",
+    " M content/pages.json",
+    " M content/products.json",
+    " M site_build.py",
+    " M static/site/site.css",
+    " M static/site/site.js",
+    " M templates/base.html",
+    " M templates/blog.html",
+    " M templates/neoscona.html",
+    " M templates/page.html",
+    " M tests/test_publication.py",
+    " M tests/test_site_browser.py",
+    "?? docs/phase1/",
+    "?? static/site/pricing.js",
+    "?? templates/pricing.html"
+  ],
+  "fingerprint_algorithm": "SHA-256 over sorted UTF-8 relative path, NUL, file SHA-256 hex, NUL records",
+  "candidate_fingerprint_sha256": "6433af9e3a6bea8e63e26ab3be5b938a0e4970147884018f6b958d11d1a716c9",
+  "scope_note": "Local runtime source, schema SQL, original starter/template CSV, reviewed runtime art, dependency files, commands and test source. Excludes live data, keys, logs, generated review evidence, Git internals and the manifest itself.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 118,
+      "sha256": "499bab002049d45f75f26d353b722ed0e9c8b6e7d6d985938fd3f69f3e54e402"
+    },
+    {
+      "path": "app.py",
+      "size_bytes": 5997,
+      "sha256": "d285207346d811e4026457e00ecc1d2c9d332bad496f1da65522169e5c5b6e23"
+    },
+    {
+      "path": "blog.html",
+      "size_bytes": 29301,
+      "sha256": "370587ad28520ad40d46db8969d8c1b7496616bc5d61d624c37cad5aeed20d25"
+    },
+    {
+      "path": "content/articles.json",
+      "size_bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "content/pages.json",
+      "size_bytes": 7131,
+      "sha256": "087fc6ae0cf14480cd64779f3c2da9e4314ffc903bac95ef4d68deb5de23be36"
+    },
+    {
+      "path": "content/products.json",
+      "size_bytes": 1692,
+      "sha256": "d641fb1ce0b30837d6b23b070bdf8be170ff3bef97c2fd181f433c8f40d8f4ed"
+    },
+    {
+      "path": "index.html",
+      "size_bytes": 40086,
+      "sha256": "0d02b75a0093437a5e2afa66db4f9e7e53509e3abb8a024e6dc55a0dc1e82da8"
+    },
+    {
+      "path": "oasis.html",
+      "size_bytes": 152724,
+      "sha256": "b89fb1d74d8ecbfc6b335b9ad378ac6429b3b293bdcdbd519a6e920d2ddf2e6b"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2595,
+      "sha256": "dd0b074e7872cc4fe9aebdb060d30978fa4b9c21e6b8b7c75680d8d22bc43fc3"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "size_bytes": 33,
+      "sha256": "9dc2c2963eb2e3028c2a1b8b9cbf427648a6bcb57b8421322e1bf795819ecb03"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 77,
+      "sha256": "8bef68fe567d5cba88f5baa445236f9ec9fe60bd8f4b8b795dbb1539f58db56b"
+    },
+    {
+      "path": "site_build.py",
+      "size_bytes": 5591,
+      "sha256": "c804d2c2c2824a85e39689473b77675c7d4f1827e5726645b09babdf3df9db28"
+    },
+    {
+      "path": "site_catalogue.py",
+      "size_bytes": 1699,
+      "sha256": "60f38c162fb687d45678f9c1284d866a26022520a6dbeeb1e97a090e970c9d2d"
+    },
+    {
+      "path": "static/images/wir-1-purple.svg",
+      "size_bytes": 18905,
+      "sha256": "3a1c6116d901d5fb2608aae11fa24b46e01fadaa9fcf7abcb0eaaa26208470b0"
+    },
+    {
+      "path": "static/images/wir-1-white.svg",
+      "size_bytes": 18905,
+      "sha256": "4db8d7f17dfce1afd7aaabb950109e9eedeb3086b1cfb02ff4a0486402ae2f64"
+    },
+    {
+      "path": "static/images/wir-1.svg",
+      "size_bytes": 18905,
+      "sha256": "17c2d2c79ce8b10a3a35fa7d6b9563adb3158765027e3456fcaa7ae2fed0e806"
+    },
+    {
+      "path": "static/images/wir-2-purple.svg",
+      "size_bytes": 17158,
+      "sha256": "4f562f6de40c10697151edba63a8ea32503098136bf55c2301d01108c40d150a"
+    },
+    {
+      "path": "static/images/wir-2-white.svg",
+      "size_bytes": 17158,
+      "sha256": "fab894f52d5b43e0d39743317307e9b3a89753fd39289450d30175927019f53e"
+    },
+    {
+      "path": "static/images/wir-2.svg",
+      "size_bytes": 17158,
+      "sha256": "5b82ac114185ee22b30fb9f9e047a0826ea17283a16a97322d31446acc58737d"
+    },
+    {
+      "path": "static/images/wir-3-purple.svg",
+      "size_bytes": 17488,
+      "sha256": "82bfab7ded406382b36cd62b616d3fbd64bca8eb52c891307265810957e8157a"
+    },
+    {
+      "path": "static/images/wir-3-white.svg",
+      "size_bytes": 17488,
+      "sha256": "82bfab7ded406382b36cd62b616d3fbd64bca8eb52c891307265810957e8157a"
+    },
+    {
+      "path": "static/images/wir-3.svg",
+      "size_bytes": 17488,
+      "sha256": "82bfab7ded406382b36cd62b616d3fbd64bca8eb52c891307265810957e8157a"
+    },
+    {
+      "path": "static/images/wir-4-purple.svg",
+      "size_bytes": 338674,
+      "sha256": "b0e85539a32a2079d9224e0c78635e5a29c83d5db50ae698f1414008741056e4"
+    },
+    {
+      "path": "static/images/wir-4-white.svg",
+      "size_bytes": 338674,
+      "sha256": "6af8acc11c1338d10b7a37b6eee2e28f7cd597c909c0fb7385db9cc5ef910a2c"
+    },
+    {
+      "path": "static/images/wir-4.svg",
+      "size_bytes": 338674,
+      "sha256": "588df7fe8757021180c773c5c70233ceee9b63c1a532c919445278778f0f2dfd"
+    },
+    {
+      "path": "static/images/wir-5-purple.svg",
+      "size_bytes": 17239,
+      "sha256": "a528d7df3949da2e2c83d30ce3605d35273ad5fbe3f4d00e428fea485187c17c"
+    },
+    {
+      "path": "static/images/wir-5-white.svg",
+      "size_bytes": 17239,
+      "sha256": "a53466ef240cb36e2aef6cfbb57060abcb4e94d7f6a42cba62863763a06db894"
+    },
+    {
+      "path": "static/images/wir-5.svg",
+      "size_bytes": 17239,
+      "sha256": "8537fafa54887c018f28514d86c5a0ba50307a559bc32bc7d7087047cef844ff"
+    },
+    {
+      "path": "static/site/brand/neoscona.svg",
+      "size_bytes": 2171,
+      "sha256": "ac21d8b1f261dc0a8fd0a5acdc0f5ed2402087b39a9eda6d5f4c3eaa63f5da8e"
+    },
+    {
+      "path": "static/site/favicon.svg",
+      "size_bytes": 1255,
+      "sha256": "26c948fd3658483ace3bd22d988b095b1e24e434d0ad2fd2a456894c8bbb4380"
+    },
+    {
+      "path": "static/site/illustrations/scene-plan.svg",
+      "size_bytes": 1586,
+      "sha256": "75203671fd55addb3494b4dfbf438260c724030695805d5221b756bdd62f6380"
+    },
+    {
+      "path": "static/site/illustrations/scene-review.svg",
+      "size_bytes": 1876,
+      "sha256": "438d82ba7820f605d8e7729305f125b5b6ac90c81328f447d7cd5bdb2bf61805"
+    },
+    {
+      "path": "static/site/illustrations/scene-stock.svg",
+      "size_bytes": 1766,
+      "sha256": "5d1dfb92e29f7a9ba0f782d33b0504bd2fa043843ef0ec101a7081906e49ad93"
+    },
+    {
+      "path": "static/site/illustrations/scene-work.svg",
+      "size_bytes": 1455,
+      "sha256": "9539d1a475d56640d6b5d05bbab7ac82db27b61d95ddf05d0224db829aa583c1"
+    },
+    {
+      "path": "static/site/illustrations/vessel.svg",
+      "size_bytes": 3857,
+      "sha256": "77735182cc1e5a99bbbf3a0685b7a4fedc63cdf1b9afd7eba140f0e70adc4ae2"
+    },
+    {
+      "path": "static/site/og-neoscona.png",
+      "size_bytes": 232517,
+      "sha256": "924c2d8329162f6b422b6ad10c15d0d7f9db7811d3e8ac81d88b90432d4f2b6d"
+    },
+    {
+      "path": "static/site/particles.js",
+      "size_bytes": 6966,
+      "sha256": "68222ff5b98d8a2ff5a4ad4b6ca39687a9b4e46364c45856ec11319d75c76a8d"
+    },
+    {
+      "path": "static/site/passage-small.webp",
+      "size_bytes": 68544,
+      "sha256": "b25dddeb2c56da90b9b936312cb675b9d4e4e532ee4f58cf30f35e4c00d14550"
+    },
+    {
+      "path": "static/site/passage.webp",
+      "size_bytes": 252620,
+      "sha256": "63ecad393037c120b936801dfd611f0b3d14b9e5211e185bcf9b2ac09d5266ca"
+    },
+    {
+      "path": "static/site/pricing.js",
+      "size_bytes": 1674,
+      "sha256": "582728942d6847a352b0d36e7164e6bb27f0836a85c341ea1ecb31cb9656b5cf"
+    },
+    {
+      "path": "static/site/site.css",
+      "size_bytes": 26964,
+      "sha256": "e0aaa2ea05d751c799776c2f10db660fd62e0a6d2eb5c0cbe35c9b01a951e5ba"
+    },
+    {
+      "path": "static/site/site.js",
+      "size_bytes": 3778,
+      "sha256": "836d5acdad954bd626a5adda4216035dd1674ae1c8cbbf8de30f0493619c01f5"
+    },
+    {
+      "path": "static/site/sorting-small.webp",
+      "size_bytes": 67520,
+      "sha256": "90f097f18b6cf165b17d924df521fb1a7c3c59bafebc4aeaee8cc1e0ccab83f9"
+    },
+    {
+      "path": "static/site/sorting.webp",
+      "size_bytes": 208038,
+      "sha256": "a9792b5b506f0f55af6e7dca880f606d03835572b5f0a2b6e255bd828f29dff8"
+    },
+    {
+      "path": "supabase_blog.sql",
+      "size_bytes": 1591,
+      "sha256": "ab5aa8ef8d56f57d03f11dd4ed26d169e9359870c01dbf67683f4b7fb6ef6d27"
+    },
+    {
+      "path": "templates/404.html",
+      "size_bytes": 466,
+      "sha256": "31135a2fafbd7862f34917a8f5da6b53540a3f3587eaca04f5d2ffba1bf7e3c7"
+    },
+    {
+      "path": "templates/admin.html",
+      "size_bytes": 2686,
+      "sha256": "7ce0b35b4fe6261e59f35981e520c598d9175de6a676c4f20523a9a847bebee8"
+    },
+    {
+      "path": "templates/base.html",
+      "size_bytes": 4516,
+      "sha256": "462c4ccbdde13b7273b3d674a98fa968957b3fabcc0dce762b745e7b24a46be5"
+    },
+    {
+      "path": "templates/blog.html",
+      "size_bytes": 1412,
+      "sha256": "939eacdccff44e2340e95a7ed3ddc378a0a95ea723b0f46549479727f01517d6"
+    },
+    {
+      "path": "templates/neoscona.html",
+      "size_bytes": 7011,
+      "sha256": "8332a83cb43bb857b2abefc78b6cb6a36f8921d3b40145995f927b22b6a41607"
+    },
+    {
+      "path": "templates/page.html",
+      "size_bytes": 13274,
+      "sha256": "5c848ba66f53628a69eda9539b4f5bd1ef41ffca654f1f059d34d08e3a5bb9cb"
+    },
+    {
+      "path": "templates/pricing.html",
+      "size_bytes": 2917,
+      "sha256": "5f6775cf6164d4dd4500633bb160d655ecfd1afc958d6e7ec043fb8f1332729d"
+    },
+    {
+      "path": "tests/test_public_pages.py",
+      "size_bytes": 988,
+      "sha256": "33c0dbfbe185be2a9ac8b086319b4d8f0387852a7cebd000591ff9f511ed9edc"
+    },
+    {
+      "path": "tests/test_publication.py",
+      "size_bytes": 10517,
+      "sha256": "5d7f4166d1f9cad7ee9cbb80a820d4a72a96d129e8620ae630fc6a1a58cea747"
+    },
+    {
+      "path": "tests/test_security_baseline.py",
+      "size_bytes": 2305,
+      "sha256": "ced75163a0a83ce06e8a7d57f9eb1a4f6e24dfe351f75747fa25f5eeb75bb7f4"
+    },
+    {
+      "path": "tests/test_site_browser.py",
+      "size_bytes": 8447,
+      "sha256": "58016f1c3b876af859d9ec0361add02636ab6a2a3d728bbc913436d6727a9089"
+    }
+  ]
+}

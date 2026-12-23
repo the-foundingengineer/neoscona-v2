@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <meta name="neoscona-site-shell" content="corporate-site-v1">
   {% if not indexable %}<meta name="robots" content="noindex,nofollow">{% endif %}
   <meta name="description" content="{{ route.description }}">
   <meta property="og:type" content="website">
@@ -13,7 +14,7 @@
   <meta property="og:url" content="{{ canonical_url or route.path }}">
   {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
   <link rel="icon" href="/static/site/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/site/site.css?v=8">
+  <link rel="stylesheet" href="/static/site/site.css?v=9">
   <title>{{ route.title }}</title>
   {% block head %}{% endblock %}
 </head>
@@ -24,22 +25,29 @@
       <a class="brand" href="/" aria-label="NEOSCONA home"><img src="/static/site/brand/neoscona.svg" width="164" height="30" alt="NEOSCONA"></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <details class="family-menu">
-          <summary>Explore<i aria-hidden="true"></i></summary>
+          <summary>Products<i aria-hidden="true"></i></summary>
           <div class="family-links">
-            <a href="/maritime">Maritime <span aria-hidden="true">→</span></a>
+            <a href="/maritime#module-maintenance">Maintenance <span aria-hidden="true">→</span></a>
+            <a href="/maritime#module-inventory">Inventory <span aria-hidden="true">→</span></a>
+            <a href="/maritime#module-procurement">Procurement <span aria-hidden="true">→</span></a>
+            <a href="/maritime">NEOSCONA for Maritime <span aria-hidden="true">→</span></a>
             <a href="/automation">Automation <span aria-hidden="true">→</span></a>
           </div>
         </details>
+        <a href="/automation">Automation</a>
         {% for item in nav_pages if item.id not in ["contact", "maritime", "automation"] %}
         <a href="{{ item.path }}"{% if item.path == route.path %} aria-current="page"{% endif %}>{{ item.nav_label }}</a>
         {% endfor %}
       </nav>
-      <a class="button header-contact" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
+      <a class="button header-contact" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">↗</span></a>
       <details class="mobile-nav">
         <summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></summary>
         <nav aria-label="Mobile navigation">
-          <span class="mobile-nav-label">Explore</span>
-          <a href="/maritime">Maritime</a>
+          <span class="mobile-nav-label">Products</span>
+          <a href="/maritime#module-maintenance">Maintenance</a>
+          <a href="/maritime#module-inventory">Inventory</a>
+          <a href="/maritime#module-procurement">Procurement</a>
+          <a href="/maritime">NEOSCONA for Maritime</a>
           <a href="/automation">Automation</a>
           {% for item in nav_pages if item.id not in ["contact", "maritime", "automation"] %}<a href="{{ item.path }}"{% if item.path == route.path or (item.id == "maritime" and route.id == "pms") %} aria-current="page"{% endif %}>{{ item.nav_label }}</a>{% endfor %}
         </nav>
@@ -60,6 +68,6 @@
     </div>
     <div class="wrap footer-bottom"><span>© NEOSCONA</span><span>Maritime software and automation</span></div>
   </footer>
-  <script src="/static/site/site.js?v=8" defer></script>
+  <script src="/static/site/site.js?v=9" defer></script>
 </body>
 </html>

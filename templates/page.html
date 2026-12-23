@@ -4,7 +4,7 @@
   <h1 id="page-title">{% if page.id == "maritime" %}The connected work of a vessel, in one place.{% else %}{{ page.title }}{% endif %}</h1>
   <p class="page-lead">{{ page.intro }}</p>
   <span class="badge{% if page.id == 'pms' %} pilot{% endif %}">{{ page.status }}</span>
-  {% if page.id == "maritime" %}<div class="actions maritime-hero-actions"><a class="button" href="/contact?topic=maritime">Talk to our Maritime team <span aria-hidden="true">→</span></a><a class="button secondary" href="#modules-title">Explore the modules <span aria-hidden="true">↓</span></a></div>{% endif %}
+  {% if page.id == "maritime" %}<div class="actions maritime-hero-actions"><a class="button" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a class="button secondary" href="#modules-title">Explore the modules <span aria-hidden="true">↓</span></a></div>{% endif %}
 </section>
 
 {% if page.id == "maritime" %}
@@ -12,7 +12,7 @@
   <div class="wrap">
     <div class="module-heading"><div><h2 id="modules-title">Explore the Maritime modules.</h2><p>Focused workspaces connect maintenance decisions to the people, spares and records behind them.</p></div><a class="text-link" href="#compare-modules">Compare modules <span aria-hidden="true">↓</span></a></div>
     {% set modules = [
-      ("01", "PMS", "Plan the job", "Maintain equipment records, plan due work, assign engineers and review completion evidence.", "Pilot development", "pms", "/maritime/pms"),
+      ("01", "Maintenance", "Plan and verify the job", "Maintain equipment records, plan due work, assign engineers and review completion evidence.", "Pilot development", "maintenance", "/maritime/pms"),
       ("02", "Inventory", "Know what is aboard", "Index spares, record stock movements and connect reservations to the work that needs them.", "Under validation", "inventory", "#compare-modules"),
       ("03", "Procurement", "Follow the shortage", "Connect demand, sourcing, orders and receipt inspection to a maintenance requirement.", "Under validation", "procurement", "#compare-modules"),
       ("04", "Assurance", "Review the evidence", "Keep defects, checks and review decisions linked to the originating equipment and job.", "Under validation", "assurance", "#compare-modules"),
@@ -21,7 +21,7 @@
     ] %}
     <div class="module-grid">
       {% for number, name, line, detail, status, mark, target in modules %}
-      <article class="module-card module-{{ mark }}"><div class="module-mark" aria-hidden="true"><span>{{ number }}</span><i></i></div><div class="module-card-body"><div class="module-card-top"><h3>{{ name }}</h3><span>{{ status }}</span></div><h4>{{ line }}</h4><p>{{ detail }}</p><div class="module-actions">{% if mark == "pms" %}<a class="module-primary" href="/contact?topic=pms">Discuss a PMS pilot <span aria-hidden="true">→</span></a><a href="{{ target }}">Explore PMS</a>{% else %}<a class="module-primary" href="/contact?topic=maritime">Discuss {{ name }} <span aria-hidden="true">→</span></a>{% endif %}</div></div></article>
+      <article class="module-card module-{{ mark }}" id="module-{{ mark }}"><div class="module-mark" aria-hidden="true"><span>{{ number }}</span><i></i></div><div class="module-card-body"><div class="module-card-top"><h3>{{ name }}</h3><span>{{ status }}</span></div><h4>{{ line }}</h4><p>{{ detail }}</p><div class="module-actions">{% if mark == "maintenance" %}<a class="module-primary" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a href="{{ target }}">Explore Maintenance</a>{% else %}<a href="#compare-modules">See module role and handoff <span aria-hidden="true">→</span></a>{% endif %}</div></div></article>
       {% endfor %}
     </div>
   </div>
@@ -31,7 +31,7 @@
   <p>Each workspace owns a clear part of the process. Linked records show how a decision moves across the suite.</p>
   <div class="comparison-scroll" role="region" aria-label="Maritime module comparison" tabindex="0">
     <table><thead><tr><th scope="col">Module</th><th scope="col">Primary task</th><th scope="col">Main users</th><th scope="col">Record passed on</th><th scope="col">Stage</th></tr></thead><tbody>
-      <tr><th scope="row">PMS</th><td>Plan, assign and verify maintenance</td><td>Engineers and superintendents</td><td>Work order and completion evidence</td><td>Pilot development</td></tr>
+      <tr><th scope="row">Maintenance</th><td>Plan, assign and verify maintenance</td><td>Engineers and superintendents</td><td>Work order and completion evidence</td><td>Pilot development</td></tr>
       <tr><th scope="row">Inventory</th><td>Identify, reserve and count spares</td><td>Stores and engineers</td><td>Stock balance and movement</td><td>Under validation</td></tr>
       <tr><th scope="row">Procurement</th><td>Source and receive required items</td><td>Purchasing and vessel teams</td><td>Order and receipt evidence</td><td>Under validation</td></tr>
       <tr><th scope="row">Assurance</th><td>Review defects, actions and evidence</td><td>Chief engineers and shore reviewers</td><td>Review decision and finding</td><td>Under validation</td></tr>
@@ -40,13 +40,13 @@
     </tbody></table>
   </div>
   <p class="module-roadmap"><strong>Planned options</strong> Budget and Analytics may extend these workflows after the core modules are validated.</p>
-  <div class="module-contact"><div><h3>Bring your fleet workflow into focus.</h3><p>Tell us how your teams plan work, manage spares and review the result.</p></div><a class="button" href="/contact?topic=maritime">Discuss the Maritime suite <span aria-hidden="true">→</span></a></div>
+  <div class="module-contact"><div><h3>Bring your fleet workflow into focus.</h3><p>Tell us how your teams plan work, manage spares and review the result.</p></div><a class="button" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a class="text-link" href="/contact?topic=maritime">Discuss the Maritime suite <span aria-hidden="true">→</span></a></div>
 </section>
 {% endif %}
 
 {% if page.id in ["maritime", "pms"] %}
 <section class="wrap journey-intro" aria-labelledby="journey-title">
-  <span class="badge pilot">NEOSCONA PMS · {{ pms.status }}</span>
+  <span class="badge pilot">NEOSCONA Maintenance · {{ pms.status }}</span>
   <h2 id="journey-title">One maintenance job, followed from planning to review.</h2>
   <p>This is a proposed workflow illustration using invented vessel, asset, job and stock details. It is not evidence that every capability is production ready. Vessel-specific procedures, crew validation, recovery objectives and production approvals remain open.</p>
   <div class="journey-facts" aria-label="Synthetic scenario summary">
@@ -76,7 +76,7 @@
   <article><h3>Logbook</h3><p>Keep operational entries linked to their source and correction history.</p></article>
   <article><h3>Projects</h3><p>Relate a larger work package to the equipment and maintenance records it affects.</p></article>
 </div><p class="availability-note">These connected capabilities and operating procedures remain under validation. Budget and Analytics are optional roadmap areas, not required for the core maintenance workflow.</p></section>{% endif %}
-<section class="wrap journey-cta"><div><h2>Discuss a maintenance workflow.</h2><p>Use a synthetic example when describing your process. Do not send vessel, crew or operational records by email.</p></div><a class="button" href="/contact?topic=pms">Discuss a PMS pilot <span aria-hidden="true">→</span></a><a class="text-link email-fallback" href="mailto:hello@neoscona.xyz?subject=Maritime%20PMS%20pilot%20enquiry">Prepare an email draft</a></section>
+<section class="wrap journey-cta"><div><h2>Discuss a maintenance workflow.</h2><p>Use a synthetic example when describing your process. Do not send vessel, crew or operational records by email.</p></div><a class="button" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a class="text-link email-fallback" href="mailto:hello@neoscona.xyz?subject=Maritime%20maintenance%20pilot%20enquiry">Prepare an email draft</a></section>
 {% else %}
 {% if page.id == "automation" %}
 <section class="wrap automation-list" aria-label="Automation concepts under review">
@@ -85,12 +85,13 @@
 {% elif page.id == "contact" %}
 <section class="wrap contact-options" aria-labelledby="contact-options-title"><h2 id="contact-options-title">Choose a team</h2>
   <nav class="contact-grid" aria-label="Contact topics">
-    {% for topic, label, detail, subject in [("maritime", "Maritime suite", "Modules and fleet workflow discussion.", "Maritime suite enquiry"), ("pms", "Maritime · PMS", "Maintenance workflow or pilot discussion.", "Maritime PMS pilot enquiry"), ("automation", "Automation", "Voice, Reva, Reach or Flow concept.", "Automation enquiry"), ("technical", "Technical", "A platform or engineering question.", "Technical enquiry"), ("general", "General", "Company and partnership enquiries.", "NEOSCONA product enquiry")] %}
+    {% for topic, label, detail, subject in [("trial", "Guided pilot", "Discuss a locally prepared Maintenance pilot for your fleet.", "Maritime guided pilot request"), ("maritime", "Maritime suite", "Modules and fleet workflow discussion.", "Maritime suite enquiry"), ("pms", "Maritime · Maintenance", "Maintenance workflow or pilot discussion.", "Maritime maintenance pilot enquiry"), ("automation", "Automation", "Voice, Reva, Reach or Flow concept.", "Automation enquiry"), ("technical", "Technical", "A platform or engineering question.", "Technical enquiry"), ("general", "General", "Company and partnership enquiries.", "NEOSCONA product enquiry")] %}
     <div class="contact-option{% if contact_topic == topic %} selected{% endif %}"{% if contact_topic == topic %} aria-current="true"{% endif %}><a class="topic-choice" href="/contact?topic={{ topic }}"><b>{{ label }}</b><span>{{ detail }}</span></a><a class="text-link" href="mailto:hello@neoscona.xyz?subject={{ subject|urlencode }}">Prepare {{ label }} email <span aria-hidden="true">→</span></a></div>
     {% endfor %}
   </nav>
   <div class="contact-notice"><p>Email links open a draft and do not send a message. The receiving mailbox and response process have not been verified for public enquiries. Please do not include personal, vessel or operational records.</p></div>
 </section>
+<section class="wrap returning-customer" aria-labelledby="returning-title"><h2 id="returning-title">Already have a workspace?</h2><p>Open the local workspace address provided by your organization administrator. NEOSCONA does not provide hosted sign-in from this public website.</p></section>
 {% elif page.id == "maritime" %}
 <section class="page-sections wrap" aria-label="Maritime details">{% for heading, body in page.sections %}<article class="page-section"><h2>{{ heading }}</h2><p>{{ body }}</p></article>{% endfor %}</section>
 {% else %}

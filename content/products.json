@@ -1,7 +1,52 @@
 [
-  {"id":"pms","name":"NEOSCONA PMS","family":"Maritime","slug":"/maritime/pms","status":"Pilot development · not production approved","summary":"A local-first maritime maintenance workbench connecting equipment, planned work, spares, procurement and operational records.","cta_label":"Discuss a PMS pilot","cta_path":"/contact?topic=pms"},
-  {"id":"voice","name":"Voice","family":"Automation","slug":"/automation#voice","status":"Concept under review","summary":"Answer calls and capture what each caller needs.","cta_label":"Discuss an automation need","cta_path":"/contact?topic=automation"},
-  {"id":"reva","name":"Reva","family":"Automation","slug":"/automation#reva","status":"Concept under review","summary":"Match property enquiries to listings and arrange viewings.","cta_label":"Discuss an automation need","cta_path":"/contact?topic=automation"},
-  {"id":"reach","name":"Reach","family":"Automation","slug":"/automation#reach","status":"Concept under review","summary":"Bring messages from different channels into one inbox.","cta_label":"Discuss an automation need","cta_path":"/contact?topic=automation"},
-  {"id":"flow","name":"Flow","family":"Automation","slug":"/automation#flow","status":"Concept under review","summary":"Route requests to the right person for approval.","cta_label":"Discuss an automation need","cta_path":"/contact?topic=automation"}
+  {
+    "id": "pms",
+    "name": "NEOSCONA Maintenance",
+    "family": "Maritime",
+    "slug": "/maritime/pms",
+    "status": "Pilot development; not production approved",
+    "summary": "A local-first maritime maintenance workbench connecting equipment, planned work, spares, procurement and operational records.",
+    "cta_label": "Request a guided pilot",
+    "cta_path": "/contact?topic=trial"
+  },
+  {
+    "id": "voice",
+    "name": "Voice",
+    "family": "Automation",
+    "slug": "/automation#voice",
+    "status": "Concept under review",
+    "summary": "Answer calls and capture what each caller needs.",
+    "cta_label": "Discuss an automation need",
+    "cta_path": "/contact?topic=automation"
+  },
+  {
+    "id": "reva",
+    "name": "Reva",
+    "family": "Automation",
+    "slug": "/automation#reva",
+    "status": "Concept under review",
+    "summary": "Match property enquiries to listings and arrange viewings.",
+    "cta_label": "Discuss an automation need",
+    "cta_path": "/contact?topic=automation"
+  },
+  {
+    "id": "reach",
+    "name": "Reach",
+    "family": "Automation",
+    "slug": "/automation#reach",
+    "status": "Concept under review",
+    "summary": "Bring messages from different channels into one inbox.",
+    "cta_label": "Discuss an automation need",
+    "cta_path": "/contact?topic=automation"
+  },
+  {
+    "id": "flow",
+    "name": "Flow",
+    "family": "Automation",
+    "slug": "/automation#flow",
+    "status": "Concept under review",
+    "summary": "Route requests to the right person for approval.",
+    "cta_label": "Discuss an automation need",
+    "cta_path": "/contact?topic=automation"
+  }
 ]

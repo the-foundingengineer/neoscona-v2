@@ -5,6 +5,6 @@
   {% set has_articles = articles or posts %}
   {% if articles %}{% for article in articles %}<article class="insight-card"><p class="article-meta">{{ article.get("category", "Product note") }} · {{ article.get("date", "") }}</p><h2>{{ article.title }}</h2><p>{{ article.summary }}</p><div>{{ article.body }}</div></article>{% endfor %}{% endif %}
   {% if posts %}{% for post in posts %}<article class="insight-card"><p class="article-meta">{{ post.category|default("Product note", true) }}{% if post.created_at %} · <time>{{ post.created_at }}</time>{% endif %}</p><h2>{{ post.title }}</h2><div>{{ post.content }}</div></article>{% endfor %}{% endif %}
-  {% if not has_articles %}<div class="empty-insights"><h2>No reviewed articles are published yet.</h2><p>We will add workflow notes after they have a reviewed source. Until then, explore the current synthetic Maritime workflow.</p><a class="button" href="/maritime/pms">Explore NEOSCONA PMS <span aria-hidden="true">→</span></a></div>{% endif %}
+  {% if not has_articles %}<div class="empty-insights"><h2>No reviewed articles are published yet.</h2><p>We will add workflow notes after they have a reviewed source. Until then, explore the current synthetic Maritime workflow.</p><a class="button" href="/maritime/pms">Explore NEOSCONA Maintenance <span aria-hidden="true">→</span></a></div>{% endif %}
 </section>
 {% endblock %}

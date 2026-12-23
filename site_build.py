@@ -27,6 +27,8 @@ def _render(route, site_url, indexable=False):
     with app.test_request_context(path):
         if route["id"] == "home":
             return render_template("neoscona.html", **common)
+        if route["id"] == "pricing":
+            return render_template("pricing.html", **common)
         if route["id"] == "blog":
             return render_template("blog.html", posts=[], articles=ARTICLES, **common)
         content = PUBLIC_PAGES.get(route["id"], {})

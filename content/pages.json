@@ -1,10 +1,185 @@
 [
-  {"id":"home","path":"/","title":"NEOSCONA | Intelligence for operations","description":"Explore NEOSCONA PMS for vessel maintenance, spare parts and work orders, alongside our business automation concepts.","nav_label":"Home","nav":false,"status":"Parent enterprise technology brand","eyebrow":"Enterprise technology","intro":"NEOSCONA builds software for teams responsible for essential operations. Maritime is our flagship division, led by NEOSCONA PMS. Automation is our second product family."},
-  {"id":"maritime","path":"/maritime","title":"Maritime | NEOSCONA","description":"See how NEOSCONA Maritime connects maintenance, equipment, spares, procurement and operational records.","nav_label":"Maritime","nav":true,"status":"Flagship division","eyebrow":"NEOSCONA Maritime","intro":"Maintenance work with its context in view. NEOSCONA Maritime brings vessel equipment, planned work, spares, procurement and operational records into a connected workflow.","sections":[["NEOSCONA PMS","The lead Maritime product is a local-first maintenance workbench in pilot development, not production approved. Vessel-specific procedures, acceptance and production suitability remain under validation."],["Connected capabilities","Inventory and Procurement connect spare demand, reservations, sourcing and receipt inspection to maintenance work."],["Operational records","Assurance, Logbook and Projects keep evidence connected to source records. Applicability and operating procedures remain subject to operator review."]]},
-  {"id":"pms","path":"/maritime/pms","title":"NEOSCONA PMS | Maritime maintenance","description":"Explore the local-first maritime maintenance workbench in pilot development.","nav_label":"NEOSCONA PMS","nav":false,"status":"Pilot development · not production approved","eyebrow":"NEOSCONA PMS","intro":"A local-first maritime maintenance workbench connecting equipment, planned work, spares, procurement and operational records.","sections":[["Pilot scope","Synthetic workflows cover equipment and job history, planned maintenance, counter readings, defects, stock reservations, procurement evidence and review."],["Operational limits","Vessel-specific procedures, crew validation, host security, recovery objectives and production approvals remain open."],["Discuss a pilot","Share your maintenance workflow with the Maritime team. Do not send sensitive vessel, crew or operational data by email."]]},
-  {"id":"automation","path":"/automation","title":"Automation | NEOSCONA","description":"Explore the NEOSCONA Automation product family and its concepts under review.","nav_label":"Automation","nav":true,"status":"Concepts under review","eyebrow":"NEOSCONA Automation","intro":"Explore four ways to handle customer requests, from answering a call to routing a decision to the right person.","sections":[["Voice","Voice interaction and telephone automation concept."],["Reva","Real-estate lead qualification concept."],["Reach and Flow","Customer communication and workflow automation concepts."]] },
-  {"id":"platform","path":"/platform","title":"Platform principles | NEOSCONA","description":"How NEOSCONA approaches record ownership, evidence, local operation and human approval.","nav_label":"Platform","nav":true,"status":"Design principles","eyebrow":"Platform principles","intro":"Connect information while keeping ownership clear. Capabilities and public claims follow the evidence available for each product.","sections":[["Clear record ownership","Each product capability has an explicit owner for its records, decisions and support."],["Local operation","The Maritime pilot is designed for ordinary maintenance work to continue without internet access."],["Human approval","Automation may prepare work, but it must not bypass authorized review or commit consequential maritime decisions."]]},
-  {"id":"company","path":"/company","title":"Company | NEOSCONA","description":"Learn about NEOSCONA, the enterprise technology company behind Maritime and Automation.","nav_label":"Company","nav":true,"status":"Company overview","eyebrow":"NEOSCONA","intro":"NEOSCONA is an enterprise technology company building focused software for operational teams.","sections":[["Maritime","Our flagship division is developing NEOSCONA PMS for vessel maintenance teams."],["Automation","Our second product family explores voice, communications and workflow automation concepts."],["How we work","We state product status clearly, keep consequential actions accountable and validate products against real operating needs."]] },
-  {"id":"blog","path":"/blog","title":"Insights | NEOSCONA","description":"Dated product, workflow and engineering notes from NEOSCONA.","nav_label":"Insights","nav":true,"status":"Editorial","eyebrow":"Insights","intro":"Product, workflow and engineering notes from NEOSCONA."},
-  {"id":"contact","path":"/contact","title":"Contact NEOSCONA","description":"Choose the right NEOSCONA team for maritime, automation, technical or general enquiries.","nav_label":"Contact","nav":true,"status":"Enquiries","eyebrow":"Contact NEOSCONA","intro":"Choose the team that best matches your question. Please do not send sensitive vessel, crew or operational records by email.","sections":[["Maritime / PMS pilot","Discuss a maintenance workflow or pilot conversation."],["Automation","Ask about a Voice, Reva, Reach or Flow concept."],["Technical and general","Contact the NEOSCONA team with a platform or company question."]]}
+  {
+    "id": "home",
+    "path": "/",
+    "title": "NEOSCONA | Software for essential operations",
+    "description": "Plan maintenance and track spares across your tug fleet with NEOSCONA for Maritime.",
+    "nav_label": "Home",
+    "nav": false,
+    "status": "Parent enterprise technology brand",
+    "eyebrow": "NEOSCONA for Maritime",
+    "intro": "NEOSCONA builds software for teams responsible for essential operations. NEOSCONA for Maritime is led by NEOSCONA Maintenance. Automation is a separate product family."
+  },
+  {
+    "id": "maritime",
+    "path": "/maritime",
+    "title": "NEOSCONA for Maritime | Fleet maintenance software",
+    "description": "Explore how NEOSCONA for Maritime connects maintenance, equipment, spares, procurement and operational records.",
+    "nav_label": "Maritime",
+    "nav": true,
+    "status": "Flagship industry solution",
+    "eyebrow": "NEOSCONA for Maritime",
+    "intro": "Planned maintenance, equipment, spares and review connected around the work vessel teams already do.",
+    "sections": [
+      [
+        "NEOSCONA Maintenance",
+        "A local-first maritime maintenance workbench in pilot development. Vessel-specific procedures, acceptance and production suitability remain under validation."
+      ],
+      [
+        "Connected capabilities",
+        "Inventory and Procurement connect spare demand, reservations, sourcing and receipt inspection to maintenance work."
+      ],
+      [
+        "Operational records",
+        "Assurance, Logbook and Projects keep selected evidence connected to source records. Applicability and operating procedures remain subject to operator review."
+      ]
+    ]
+  },
+  {
+    "id": "pms",
+    "path": "/maritime/pms",
+    "title": "NEOSCONA Maintenance | Maritime planned maintenance",
+    "description": "Explore the local-first NEOSCONA Maintenance workbench in pilot development.",
+    "nav_label": "Maintenance",
+    "nav": false,
+    "status": "Pilot development; not production approved",
+    "eyebrow": "NEOSCONA Maintenance",
+    "intro": "A local-first maritime maintenance workbench connecting equipment, planned work, spares, procurement and operational records.",
+    "sections": [
+      [
+        "Pilot scope",
+        "Synthetic workflows cover equipment and job history, planned maintenance, counter readings, defects, stock reservations, procurement evidence and review."
+      ],
+      [
+        "Operational limits",
+        "Vessel-specific procedures, crew validation, host security, recovery objectives and production approvals remain open."
+      ],
+      [
+        "Discuss a pilot",
+        "Share your maintenance workflow with the Maritime team. Do not send sensitive vessel, crew or operational data by email."
+      ]
+    ]
+  },
+  {
+    "id": "automation",
+    "path": "/automation",
+    "title": "Automation | NEOSCONA",
+    "description": "Explore the NEOSCONA Automation product family and its concepts under review.",
+    "nav_label": "Automation",
+    "nav": true,
+    "status": "Concepts under review",
+    "eyebrow": "NEOSCONA Automation",
+    "intro": "Explore four ways to handle customer requests, from answering a call to routing a decision to the right person.",
+    "sections": [
+      [
+        "Voice",
+        "Voice interaction and telephone automation concept."
+      ],
+      [
+        "Reva",
+        "Real-estate lead qualification concept."
+      ],
+      [
+        "Reach and Flow",
+        "Customer communication and workflow automation concepts."
+      ]
+    ]
+  },
+  {
+    "id": "pricing",
+    "path": "/pricing",
+    "title": "Maritime module pricing | NEOSCONA",
+    "description": "Estimate a draft NEOSCONA for Maritime subscription by module and vessel count.",
+    "nav_label": "Pricing",
+    "nav": true,
+    "status": "Draft rates for review",
+    "eyebrow": "Pricing",
+    "intro": "Choose the Maritime modules and vessel count to estimate an indicative subscription."
+  },
+  {
+    "id": "platform",
+    "path": "/platform",
+    "title": "Platform principles | NEOSCONA",
+    "description": "How NEOSCONA approaches record ownership, evidence, local operation and human approval.",
+    "nav_label": "Platform",
+    "nav": true,
+    "status": "Design principles",
+    "eyebrow": "Platform principles",
+    "intro": "Connect information while keeping ownership clear. Capabilities and public claims follow the evidence available for each product.",
+    "sections": [
+      [
+        "Clear record ownership",
+        "Each product capability has an explicit owner for its records, decisions and support."
+      ],
+      [
+        "Local operation",
+        "The Maritime pilot is designed for ordinary maintenance work to continue without internet access."
+      ],
+      [
+        "Human approval",
+        "Automation may prepare work, but it must not bypass authorized review or commit consequential maritime decisions."
+      ]
+    ]
+  },
+  {
+    "id": "company",
+    "path": "/company",
+    "title": "Company | NEOSCONA",
+    "description": "Learn about NEOSCONA, the enterprise technology company behind Maritime and Automation.",
+    "nav_label": "Company",
+    "nav": true,
+    "status": "Company overview",
+    "eyebrow": "NEOSCONA",
+    "intro": "NEOSCONA is an enterprise technology company building focused software for operational teams.",
+    "sections": [
+      [
+        "Maritime",
+        "Our flagship industry solution is NEOSCONA for Maritime, led by NEOSCONA Maintenance for vessel teams."
+      ],
+      [
+        "Automation",
+        "Our second product family explores voice, communications and workflow automation concepts."
+      ],
+      [
+        "How we work",
+        "We state product status clearly, keep consequential actions accountable and validate products against real operating needs."
+      ]
+    ]
+  },
+  {
+    "id": "blog",
+    "path": "/blog",
+    "title": "Insights | NEOSCONA",
+    "description": "Dated product, workflow and engineering notes from NEOSCONA.",
+    "nav_label": "Insights",
+    "nav": true,
+    "status": "Editorial",
+    "eyebrow": "Insights",
+    "intro": "Product, workflow and engineering notes from NEOSCONA."
+  },
+  {
+    "id": "contact",
+    "path": "/contact",
+    "title": "Contact NEOSCONA",
+    "description": "Choose the right NEOSCONA team for maritime, automation, technical or general enquiries.",
+    "nav_label": "Contact",
+    "nav": true,
+    "status": "Enquiries",
+    "eyebrow": "Contact NEOSCONA",
+    "intro": "Choose the team that best matches your question. Please do not send sensitive vessel, crew or operational records by email.",
+    "sections": [
+      [
+        "Maritime / PMS pilot",
+        "Discuss a maintenance workflow or pilot conversation."
+      ],
+      [
+        "Automation",
+        "Ask about a Voice, Reva, Reach or Flow concept."
+      ],
+      [
+        "Technical and general",
+        "Contact the NEOSCONA team with a platform or company question."
+      ]
+    ]
+  }
 ]

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap price-hero">
+  <p class="price-draft">Draft rates for review</p>
+  <h1>Build the right setup for your fleet.</h1>
+  <p>Choose your Maritime modules and vessel count to see an indicative USD subscription. Final pricing and trial terms are confirmed with our team. Trial requests are reviewed while the product remains in pilot development.</p>
+  <div class="actions"><a class="button" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a class="button secondary" href="#price-calculator">Estimate pricing <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="wrap price-calculator" id="price-calculator" aria-labelledby="price-title">
+  <div class="price-header"><div><h2 id="price-title">Estimate your fleet subscription.</h2><p>Draft monthly rates per vessel. Select the modules your team would use.</p></div><label for="vessel-count">Number of vessels<input id="vessel-count" type="number" min="1" max="500" value="1" inputmode="numeric"></label></div>
+  <div class="price-grid">
+    <fieldset class="price-options"><legend>Maritime modules</legend>
+      {% for name, description, rate, selected in [
+        ("Maintenance", "Maintenance planning and work history", 150, true),
+        ("Inventory", "Spare indexing and stock control", 75, true),
+        ("Procurement", "Sourcing through receipt", 90, false),
+        ("Assurance", "Findings and evidence review", 65, false),
+        ("Logbook", "Operational entries and handover", 55, false),
+        ("Projects", "Larger repair and dock work", 75, false)
+      ] %}
+      <label class="price-option"><input type="checkbox" data-rate="{{ rate }}" {% if selected %}checked{% endif %}><span><strong>{{ name }}</strong><small>{{ description }}</small></span><b>${{ rate }}<small>/vessel/mo</small></b></label>
+      {% endfor %}
+    </fieldset>
+    <aside class="price-summary"><h3>Your estimate</h3><div><span>Selected modules per vessel</span><strong id="per-vessel">${{ 225 }}</strong></div><div><span>Vessels</span><strong id="vessel-total">1</strong></div><div class="price-total"><span>Estimated fleet total per month</span><strong id="fleet-total">${{ 225 }}</strong></div><p id="annual-total" aria-live="polite">Estimated annual subscription ${{ 2700 }}</p><p id="price-validation" role="status"></p><p>Draft indicative USD rates for review. Taxes, onboarding, data migration, support level and final contract terms require a quote. No purchase or automatic trial setup occurs here.</p><a class="button" href="/contact?topic=trial">Request a guided pilot <span aria-hidden="true">→</span></a><a class="text-link" href="/contact?topic=maritime">Discuss pricing <span aria-hidden="true">→</span></a></aside>
+  </div>
+</section>
+<script src="/static/site/pricing.js?v=1" defer></script>
+{% endblock %}

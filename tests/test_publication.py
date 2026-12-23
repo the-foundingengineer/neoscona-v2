@@ -65,6 +65,7 @@ def test_static_build_requires_explicit_https_origin_and_unknown_paths_stay_404(
 
 def test_shared_shell_has_local_assets_accessible_navigation_and_brand_hierarchy():
     page = app.test_client().get("/").data.decode()
+    assert '<meta name="neoscona-site-shell" content="corporate-site-v1">' in page
     assert 'href="/maritime/pms"' in page and 'href="/automation"' in page
     assert 'aria-label="Main navigation"' in page
     assert 'aria-label="Mobile navigation"' in page
@@ -73,9 +74,10 @@ def test_shared_shell_has_local_assets_accessible_navigation_and_brand_hierarchy
     assert 'id="main-content" tabindex="-1"' in page
     assert 'src="/static/site/brand/neoscona.svg"' in page
     assert "fonts.googleapis.com" not in page
-    assert "NEOSCONA Maritime" in page
+    assert "NEOSCONA for Maritime" in page
     assert "Who takes the next call?" in page
-    assert "Explore NEOSCONA PMS" in page
+    assert "Explore Maintenance" in page
+    assert "Products" in page and "Request a guided pilot" in page
     assert "fonts.googleapis.com" not in page and "material-symbols" not in page
     css = (Path(app.root_path) / "static/site/site.css").read_text(encoding="utf-8")
     assert "prefers-reduced-motion:reduce" in css and "focus-visible" in css
@@ -109,8 +111,8 @@ def test_maritime_journey_is_synthetic_connected_and_has_contact_fallback():
         assert "WO-2041" in body and "FLT-07" in body
         for scene in ("assignment", "spares", "execution", "review"):
             assert f'id="{scene}"' in body
-        assert "/contact?topic=pms" in body
-        assert "mailto:hello@neoscona.xyz?subject=Maritime%20PMS%20pilot%20enquiry" in body
+        assert "/contact?topic=trial" in body
+        assert "mailto:hello@neoscona.xyz?subject=Maritime%20maintenance%20pilot%20enquiry" in body
         assert "not evidence that every capability is production ready" in body
     assert client.get("/static/site/illustrations/scene-plan.svg").status_code == 200
 
@@ -118,7 +120,7 @@ def test_maritime_journey_is_synthetic_connected_and_has_contact_fallback():
 def test_contact_topic_allowlist_and_legacy_redirects_preserve_fragment_path():
     client = app.test_client()
     pms = client.get("/contact?topic=pms").data.decode()
-    assert 'href="mailto:hello@neoscona.xyz?subject=Maritime%20PMS%20pilot%20enquiry"' in pms
+    assert 'href="mailto:hello@neoscona.xyz?subject=Maritime%20maintenance%20pilot%20enquiry"' in pms
     assert "topic=pms" in pms
     attack = client.get("/contact?topic=pms%0d%0aBcc%3Aattacker%40example.invalid").data.decode()
     assert "Bcc%3Aattacker" not in attack and "attacker@example.invalid" not in attack
@@ -177,9 +179,24 @@ def test_maritime_sales_routes_connect_cards_and_enquiry():
     client = app.test_client()
     maritime = client.get("/maritime").data.decode()
     assert 'href="/contact?topic=maritime"' in maritime
-    assert 'href="/contact?topic=pms"' in maritime
+    assert 'href="/contact?topic=trial"' in maritime
     assert "Discuss the Maritime suite" in maritime
+    assert 'id="module-maintenance"' in maritime
+    assert 'id="module-inventory"' in maritime and 'id="module-procurement"' in maritime
+    assert "NEOSCONA Maintenance" in maritime
     assert maritime.count('class="module-card ') == 6
     contact = client.get("/contact?topic=maritime").data.decode()
     assert 'class="contact-option selected" aria-current="true"><a class="topic-choice" href="/contact?topic=maritime"' in contact
     assert "Maritime%20suite%20enquiry" in contact
+
+def test_pricing_page_draft_and_trial_request():
+    client = app.test_client()
+    page = client.get("/pricing").data.decode()
+    assert "Draft rates for review" in page
+    assert 'id="vessel-count"' in page
+    assert page.count('data-rate="') == 6
+    assert 'href="/contact?topic=trial"' in page
+    assert "No purchase or automatic trial setup occurs here" in page
+    assert 'data-rate="150"' in page and 'data-rate="75"' in page
+    trial = client.get("/contact?topic=trial").data.decode()
+    assert "Maritime%20guided%20pilot%20request" in trial

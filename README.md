@@ -2,10 +2,17 @@
 
 The corporate site is built from the Flask/Jinja templates and a reviewed JSON
 catalogue. NEOSCONA is the parent enterprise technology brand, Maritime is the
-flagship division, NEOSCONA PMS is the lead product, and Automation is the
-second product family.
+flagship division, NEOSCONA Maintenance is the lead Maritime product, and
+Automation is the second product family. “PMS” remains the category term for a
+planned maintenance system and the stable legacy route is `/maritime/pms`.
 
 ## Local preview
+
+For a one-command local preview of both the corporate site and NEOSCONA
+Maintenance workspace, run `..\pms\Run NEOSCONA Suite.cmd` from Windows
+Explorer or PowerShell. The site uses `http://127.0.0.1:8764/` and the
+workspace uses `http://127.0.0.1:8765/`. The combined launcher starts both
+services in minimized command windows and opens both pages in your browser.
 
 ```powershell
 py -3 -m venv .venv

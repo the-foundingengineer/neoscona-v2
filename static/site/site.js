@@ -28,7 +28,7 @@ document.querySelectorAll("header details a").forEach((link) => {
 
 const contactOptions = document.querySelectorAll(".contact-option");
 if (contactOptions.length) {
-  const allowed = new Set(["maritime", "pms", "automation", "technical", "general"]);
+  const allowed = new Set(["trial", "maritime", "pms", "automation", "technical", "general"]);
   const requested = new URLSearchParams(window.location.search).get("topic");
   const topic = allowed.has(requested) ? requested : "general";
   contactOptions.forEach((option) => {

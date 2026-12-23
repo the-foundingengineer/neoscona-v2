@@ -15,7 +15,7 @@ def page_context(page):
     configured_url = current_app.config.get("SITE_URL") or os.environ.get("SITE_URL", "")
     base = configured_url.rstrip("/") if configured_url.startswith("https://") else ""
     topic = request.args.get("topic", "")
-    subjects = {"maritime": "Maritime suite enquiry", "pms": "Maritime PMS pilot enquiry", "automation": "Automation enquiry",
+    subjects = {"trial": "Maritime guided pilot request", "maritime": "Maritime suite enquiry", "pms": "Maritime maintenance pilot enquiry", "automation": "Automation enquiry",
                 "technical": "Technical enquiry", "general": "NEOSCONA product enquiry"}
     selected_topic = topic if topic in subjects else "general"
     return {"route": page, "canonical_url": base + page["path"] if base else None,
@@ -85,6 +85,8 @@ def public_page(page_path):
     content = PAGE_BY_PATH.get("/" + page_path)
     if content is None:
         abort(404)
+    if content["id"] == "pricing":
+        return render_template("pricing.html", **page_context(content))
     if content["id"] == "blog":
         return redirect(url_for("blog"))
     return render_template("page.html", page=content, **page_context(content))
